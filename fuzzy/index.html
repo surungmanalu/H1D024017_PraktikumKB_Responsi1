@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRD Smart Bonus | Fuzzy Logic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-6 md:p-12 text-gray-800">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="mb-10 text-center md:text-left flex flex-col md:flex-row items-center justify-between">
+            <div>
+                <a href="../index.html" class="inline-flex items-center text-indigo-600 hover:text-indigo-800 mb-4 transition font-medium">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Kembali ke Lobby
+                </a>
+                <h1 class="text-3xl font-bold text-indigo-900 tracking-tight">HRD Smart Bonus</h1>
+                <p class="text-gray-500 mt-1">Sistem Penentuan Bonus Karyawan Berbasis Logika Fuzzy Mamdani</p>
+            </div>
+            <div class="mt-4 md:mt-0 flex items-center gap-3">
+                <span id="apiStatus" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                    <span class="w-2 h-2 mr-1.5 bg-red-500 rounded-full animate-pulse"></span> API Offline
+                </span>
+                <div class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full text-sm font-semibold">
+                    v3.0.0
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Controls (Left Panel) -->
+            <div class="lg:col-span-5 space-y-6">
+                <!-- Input Card -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h2 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        Parameter Karyawan
+                    </h2>
+                    
+                    <!-- Kinerja Slider -->
+                    <div class="mb-8">
+                        <div class="flex justify-between items-end mb-2">
+                            <label class="block text-sm font-medium text-gray-700">Skor Kinerja (KPI)</label>
+                            <span id="kinerjaValue" class="text-2xl font-bold text-indigo-600">75</span>
+                        </div>
+                        <input type="range" id="kinerja" min="0" max="100" value="75" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between text-xs text-gray-400 mt-1">
+                            <span>0 (Rendah)</span>
+                            <span>100 (Tinggi)</span>
+                        </div>
+                    </div>
+
+                    <!-- Kehadiran Slider -->
+                    <div class="mb-4">
+                        <div class="flex justify-between items-end mb-2">
+                            <label class="block text-sm font-medium text-gray-700">Tingkat Kehadiran (Hari)</label>
+                            <span id="kehadiranValue" class="text-2xl font-bold text-indigo-600">24</span>
+                        </div>
+                        <input type="range" id="kehadiran" min="0" max="30" value="24" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between text-xs text-gray-400 mt-1">
+                            <span>0 (Rendah)</span>
+                            <span>30 (Tinggi)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Card -->
+                <div class="glass-card rounded-2xl p-6 bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-xl relative overflow-hidden">
+                    <h2 class="text-lg font-medium opacity-90 mb-1">Rekomendasi Bonus</h2>
+                    <div class="flex items-baseline gap-2">
+                        <span id="bonusPercentage" class="text-5xl font-extrabold tracking-tight">0%</span>
+                        <span class="text-indigo-100 font-medium">dari gaji pokok</span>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-white/20">
+                        <div class="text-sm opacity-90 mb-2">Detail Inferensi Rule:</div>
+                        <div id="activeRules" class="space-y-1 text-xs font-mono bg-black/20 p-3 rounded-lg h-32 overflow-y-auto">
+                            <!-- Rules injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualizations (Right Panel) -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Membership Functions Card -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h2 class="text-xl font-semibold mb-4 text-gray-800">Fungsi Keanggotaan Output (Bonus)</h2>
+                    <div class="w-full h-[250px]">
+                        <canvas id="bonusChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-sm text-gray-500 flex items-center justify-between">
+                        <span>Titik centroid merah menunjukkan hasil defuzzyfikasi.</span>
+                        <span id="centroidValue" class="font-mono font-semibold text-indigo-600">z* = 0.00</span>
+                    </div>
+                </div>
+                
+                <!-- Input Graphs (Mini) -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass-card rounded-xl p-4">
+                        <h3 class="text-sm font-semibold text-gray-600 mb-2">Membership Kinerja</h3>
+                        <div class="w-full h-[120px] bg-gray-50 rounded flex items-end px-2 pb-2 relative overflow-hidden" id="viz-kinerja">
+                            <!-- CSS visualization for input -->
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <h3 class="text-sm font-semibold text-gray-600 mb-2">Membership Kehadiran</h3>
+                        <div class="w-full h-[120px] bg-gray-50 rounded flex items-end px-2 pb-2 relative overflow-hidden" id="viz-kehadiran">
+                            <!-- CSS visualization for input -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script src="fuzzy.js"></script>
+</body>
+</html>

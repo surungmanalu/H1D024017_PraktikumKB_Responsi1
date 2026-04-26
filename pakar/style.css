@@ -1,0 +1,24 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8fafc;
+}
+.step-transition {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.fade-enter {
+    opacity: 0;
+    transform: translateY(20px);
+}
+.fade-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Custom Radio Button styling */
+.radio-card input:checked + div {
+    border-color: #3b82f6;
+    background-color: #eff6ff;
+    box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.1);
+}
+.radio-card input:checked + div .radio-icon {
+    color: #3b82f6;
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoLeave HR | Sistem Pakar Cuti</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Container -->
+    <div class="w-full max-w-2xl bg-white rounded-3xl shadow-xl overflow-hidden relative">
+        
+        <!-- Header -->
+        <div class="bg-blue-600 text-white px-8 py-6 relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-32 h-32 bg-blue-500 rounded-full opacity-50 blur-2xl"></div>
+            <div class="absolute -left-10 -bottom-10 w-24 h-24 bg-blue-400 rounded-full opacity-50 blur-xl"></div>
+            
+            <div class="relative z-10 flex items-center justify-between">
+                <div>
+                    <a href="../index.html" class="inline-flex items-center text-blue-200 hover:text-white mb-2 transition text-sm font-medium">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Kembali ke Lobby
+                    </a>
+                    <h1 class="text-2xl font-bold tracking-tight">AutoLeave HR</h1>
+                    <p class="text-blue-100 text-sm mt-1 flex items-center gap-2">
+                        Sistem Pakar Cuti (Python Backend)
+                        <span id="apiStatus" class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-500 text-white">
+                            OFFLINE
+                        </span>
+                    </p>
+                </div>
+                <div class="bg-white/20 p-2 rounded-lg">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-gray-100 h-1.5">
+            <div id="progressBar" class="bg-blue-500 h-1.5 w-1/4 transition-all duration-500 ease-out"></div>
+        </div>
+
+        <!-- Question Area -->
+        <div class="p-8 min-h-[350px] flex flex-col" id="questionContainer">
+            
+            <div id="questionWrapper" class="flex-1 step-transition">
+                <h2 id="questionText" class="text-2xl font-semibold text-gray-800 mb-8 leading-snug">
+                    Mencoba terhubung ke Backend Python... (Port 5002)
+                </h2>
+                
+                <div id="optionsContainer" class="space-y-3">
+                    <!-- Options injected here -->
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="mt-8 pt-4 flex justify-between border-t border-gray-100 hidden" id="navButtons">
+                <button id="btnBack" class="px-5 py-2.5 text-gray-500 font-medium hover:bg-gray-100 rounded-xl transition flex items-center gap-2" onclick="goBack()">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Kembali
+                </button>
+                <button id="btnNext" class="px-6 py-2.5 bg-blue-600 text-white font-medium hover:bg-blue-700 rounded-xl shadow-md transition flex items-center gap-2" onclick="handleNext()" disabled>
+                    Lanjut
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Area (Hidden initially) -->
+        <div class="p-8 min-h-[400px] hidden flex-col items-center justify-center text-center" id="resultContainer">
+            <div id="resultIcon" class="mb-6">
+                <!-- Icon injected here -->
+            </div>
+            
+            <div class="inline-block px-4 py-1 rounded-full text-sm font-semibold tracking-wide uppercase mb-4" id="resultBadge">
+                <!-- Status badge -->
+            </div>
+
+            <h2 id="resultTitle" class="text-3xl font-bold text-gray-800 mb-4">Persetujuan Cuti</h2>
+            
+            <div class="bg-gray-50 p-6 rounded-2xl w-full text-left mb-8 border border-gray-100 shadow-inner">
+                <p class="text-sm text-gray-500 font-medium mb-1">Alasan Sistem:</p>
+                <p id="resultReason" class="text-gray-700 leading-relaxed"></p>
+                
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <p class="text-xs text-gray-400 font-mono">Trace Rule: <span id="ruleTrace"></span></p>
+                </div>
+            </div>
+
+            <button onclick="resetSystem()" class="px-8 py-3 bg-gray-900 text-white font-medium hover:bg-gray-800 rounded-xl shadow-lg transition">
+                Mulai Pengajuan Baru
+            </button>
+        </div>
+
+    </div>
+
+    <script src="pakar.js"></script>
+</body>
+</html>
