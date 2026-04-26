@@ -3,7 +3,7 @@ let currentNode = "start";
 let currentNodeData = null;
 let selectedValue = null;
 let traceHistory = [];
-const API_URL = "http://127.0.0.1:5002/api";
+const API_URL = "/api";
 
 const apiStatusEl = document.getElementById('apiStatus');
 

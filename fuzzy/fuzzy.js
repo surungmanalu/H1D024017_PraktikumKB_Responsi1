@@ -1,6 +1,6 @@
 let chartInstance = null;
 let isFetching = false;
-const API_URL = "http://127.0.0.1:5001/api/calculate";
+const API_URL = "/api/calculate";
 
 function initChart() {
     const ctx = document.getElementById('bonusChart').getContext('2d');
